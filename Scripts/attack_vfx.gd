@@ -5,6 +5,7 @@ extends Area3D
 
 @export var damage_window: float = 0.15  # la zone ne blesse que pendant ce temps
 @export var lifetime: float = 1.0
+@export var damage: int = 1
 
 @onready var ring: MeshInstance3D = $Ring
 @onready var light: OmniLight3D = $Light
@@ -26,3 +27,9 @@ func _ready() -> void:
 	set_deferred("monitoring", false)
 	await get_tree().create_timer(lifetime).timeout
 	queue_free()
+
+
+func _on_body_entered(body: Node3D) -> void:
+	if body is Enemy:
+		body.take_damage(damage,body.global_position)
+	pass # Replace with function body.

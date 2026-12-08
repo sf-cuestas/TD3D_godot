@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://da4rfbwbralbb"]
 
 [ext_resource type="Script" uid="uid://bjoy8gjvvtw8" path="res://Scripts/player.gd" id="1_vgqql"]
+[ext_resource type="PackedScene" uid="uid://0w12xvf5gsp4" path="res://Scenes/attack_vfx.tscn" id="2_fkybt"]
 [ext_resource type="PackedScene" path="res://Scenes/kenney_character.tscn" id="2_kenney"]
 [ext_resource type="Material" uid="uid://hq632dgvhi5c" path="res://KennyAssets/Skins/Materials/M_SkaterMale.tres" id="3_vgqql"]
 [ext_resource type="AudioStream" path="res://Effects/Sounds/sfx_player_hurt.tres" id="6_hurt"]
@@ -38,6 +39,7 @@ transitions = ["Start", "Idle", SubResource("Transition_start"), "Idle", "Run", 
 collision_layer = 2
 script = ExtResource("1_vgqql")
 speed = 10.0
+attack_fx = ExtResource("2_fkybt")
 
 [node name="Model" parent="." unique_id=61512099 instance=ExtResource("2_kenney")]
 skin = ExtResource("3_vgqql")

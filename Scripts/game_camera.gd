@@ -17,5 +17,4 @@ func _process(delta: float) -> void:
 	var target_position: Vector3 = player.global_position + camera_initial_direction
 	var new_position: Vector3 = lerp(global_position, target_position, follow_speed * delta )
 	global_position = new_position
-	
 	pass

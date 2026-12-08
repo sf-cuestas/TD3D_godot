@@ -1,34 +1,69 @@
 [gd_scene format=3 uid="uid://rivhes4ox14l"]
 
 [ext_resource type="Script" uid="uid://ddfdevajitjjf" path="res://Scripts/enemy.gd" id="1_1f0kj"]
-[ext_resource type="Material" path="res://Materials/M_Skin_Zombie.tres" id="1_hghv2"]
+[ext_resource type="PackedScene" path="res://Effects/spawn_fx.tscn" id="2_287tu"]
+[ext_resource type="PackedScene" path="res://Scenes/kenney_character.tscn" id="2_afpow"]
+[ext_resource type="PackedScene" uid="uid://bgqxcw08o8ru3" path="res://Scenes/orb.tscn" id="3_0830c"]
+[ext_resource type="Material" uid="uid://cwruf21lpuypa" path="res://KennyAssets/Skins/Materials/M_ZombieFemale.tres" id="4_0830c"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_1f0kj"]
-material = ExtResource("1_hghv2")
-size = Vector3(0.9, 1.8, 0.9)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_287tu"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_afpow"]
-size = Vector3(0.9, 1.8, 0.9)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_afpow"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_hghv2"]
-size = Vector3(1, 2, 1)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"IdleAnims/Root|Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run"]
+animation = &"RunAnims/Root|Run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_start"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_to_run"]
+xfade_time = 0.1
+advance_mode = 2
+advance_condition = &"running"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_to_idle"]
+xfade_time = 0.15
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_afpow"]
+states/Idle/node = SubResource("AnimationNodeAnimation_idle")
+states/Idle/position = Vector2(380, 100)
+states/Run/node = SubResource("AnimationNodeAnimation_run")
+states/Run/position = Vector2(620, 100)
+states/Start/position = Vector2(180, 100)
+transitions = ["Start", "Idle", SubResource("Transition_start"), "Idle", "Run", SubResource("Transition_to_run"), "Run", "Idle", SubResource("Transition_to_idle")]
 
 [node name="Enemy" type="CharacterBody3D" unique_id=675716882]
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_1f0kj")
-
-[node name="model" type="Node3D" parent="." unique_id=1605786355]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="model" unique_id=1940190901]
-mesh = SubResource("BoxMesh_1f0kj")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=122188850]
-shape = SubResource("BoxShape3D_afpow")
+spawn_fx = ExtResource("2_287tu")
+orbe_fx = ExtResource("3_0830c")
 
 [node name="Hitbox" type="Area3D" parent="." unique_id=2116263471]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.7180423, 0)
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=296468794]
-shape = SubResource("BoxShape3D_hghv2")
+shape = SubResource("CapsuleShape3D_287tu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=122188850]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.8977517, 0)
+shape = SubResource("CapsuleShape3D_afpow")
+
+[node name="Model" parent="." unique_id=1903398725 instance=ExtResource("2_afpow")]
+skin = ExtResource("4_0830c")
+
+[node name="AnimationTree" type="AnimationTree" parent="Model" unique_id=1994094954]
+tree_root = SubResource("AnimationNodeStateMachine_afpow")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/idle = true
+parameters/conditions/running = false
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
