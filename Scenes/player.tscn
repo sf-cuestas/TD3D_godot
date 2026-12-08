@@ -1,7 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://da4rfbwbralbb"]
 
+[ext_resource type="Script" uid="uid://bjoy8gjvvtw8" path="res://Scripts/player.gd" id="1_vgqql"]
 [ext_resource type="PackedScene" path="res://Scenes/kenney_character.tscn" id="2_kenney"]
-[ext_resource type="Material" path="res://Materials/M_Skin_Player.tres" id="3_skin"]
+[ext_resource type="Material" uid="uid://hq632dgvhi5c" path="res://KennyAssets/Skins/Materials/M_SkaterMale.tres" id="3_vgqql"]
 [ext_resource type="AudioStream" path="res://Effects/Sounds/sfx_player_hurt.tres" id="6_hurt"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
@@ -31,16 +32,25 @@ states/Run/position = Vector2(620, 100)
 states/Start/position = Vector2(180, 100)
 transitions = ["Start", "Idle", SubResource("Transition_start"), "Idle", "Run", SubResource("Transition_to_run"), "Run", "Idle", SubResource("Transition_to_idle")]
 
-[node name="Player" type="CharacterBody3D" groups=["player"]]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6t5aa"]
 
-[node name="Model" parent="." instance=ExtResource("2_kenney")]
-skin = ExtResource("3_skin")
+[node name="Player" type="CharacterBody3D" unique_id=1720798549 groups=["player"]]
+collision_layer = 2
+script = ExtResource("1_vgqql")
+speed = 10.0
 
-[node name="AnimationTree" type="AnimationTree" parent="Model"]
+[node name="Model" parent="." unique_id=61512099 instance=ExtResource("2_kenney")]
+skin = ExtResource("3_vgqql")
+
+[node name="AnimationTree" type="AnimationTree" parent="Model" unique_id=916909162]
 tree_root = SubResource("StateMachine_1")
 anim_player = NodePath("../AnimationPlayer")
 parameters/conditions/idle = true
 parameters/conditions/running = false
 
-[node name="HurtSound" type="AudioStreamPlayer" parent="."]
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=1490212142]
 stream = ExtResource("6_hurt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1888045318]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 0)
+shape = SubResource("CapsuleShape3D_6t5aa")

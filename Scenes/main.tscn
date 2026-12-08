@@ -1,8 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cplcdexumls3a"]
 
 [ext_resource type="PackedScene" path="res://Scenes/enemy_spawner.tscn" id="2_spawner"]
-[ext_resource type="PackedScene" path="res://Scenes/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://druv0vjwcs6vk" path="res://Scenes/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://da4rfbwbralbb" path="res://Scenes/player.tscn" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://dbw68y7hwnvaf" path="res://Scripts/game_camera.gd" id="6_21xkr"]
 [ext_resource type="Material" path="res://Materials/M_Wall.tres" id="6_wall"]
+[ext_resource type="PackedScene" uid="uid://rivhes4ox14l" path="res://Scenes/enemy.tscn" id="7_6bp64"]
 [ext_resource type="Material" path="res://Materials/M_Ground.tres" id="7_ground"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_1"]
@@ -52,56 +55,72 @@ size = Vector3(1, 1, 16)
 [sub_resource type="BoxMesh" id="WallMesh_3"]
 size = Vector3(1, 1, 16)
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=1725359232]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1909088888]
 environment = SubResource("Environment_1")
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1832651422]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=36455988]
 mesh = SubResource("PlaneMesh_1")
 surface_material_override/0 = ExtResource("7_ground")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=800814469]
 shape = SubResource("WorldBoundary_1")
 
-[node name="Walls" type="StaticBody3D" parent="."]
+[node name="Walls" type="StaticBody3D" parent="." unique_id=32097681]
 collision_mask = 0
 
-[node name="WallNorth" type="CollisionShape3D" parent="Walls"]
+[node name="WallNorth" type="CollisionShape3D" parent="Walls" unique_id=117988167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -8.5)
 shape = SubResource("WallShape_0")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallNorth"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallNorth" unique_id=811630986]
 mesh = SubResource("WallMesh_0")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="WallSouth" type="CollisionShape3D" parent="Walls"]
+[node name="WallSouth" type="CollisionShape3D" parent="Walls" unique_id=700489424]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 8.5)
 shape = SubResource("WallShape_1")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallSouth"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallSouth" unique_id=153394046]
 mesh = SubResource("WallMesh_1")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="WallWest" type="CollisionShape3D" parent="Walls"]
+[node name="WallWest" type="CollisionShape3D" parent="Walls" unique_id=837515541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0.5, 0)
 shape = SubResource("WallShape_2")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallWest"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallWest" unique_id=604073473]
 mesh = SubResource("WallMesh_2")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="WallEast" type="CollisionShape3D" parent="Walls"]
+[node name="WallEast" type="CollisionShape3D" parent="Walls" unique_id=1385939042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0.5, 0)
 shape = SubResource("WallShape_3")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallEast"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallEast" unique_id=1009571263]
 mesh = SubResource("WallMesh_3")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="EnemySpawner" parent="." instance=ExtResource("2_spawner")]
+[node name="EnemySpawner" parent="." unique_id=1353831581 instance=ExtResource("2_spawner")]
 
-[node name="HUD" parent="." instance=ExtResource("4_hud")]
+[node name="HUD" parent="." unique_id=1745227864 instance=ExtResource("4_hud")]
+
+[node name="Player" parent="." unique_id=593392542 instance=ExtResource("5_kry3j")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=615459064 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 0.5294455, 0.8483439, 0, -0.8483439, 0.5294455, 0, 13.2488165, 8.902726)
+script = ExtResource("6_21xkr")
+player = NodePath("../Player")
+follow_speed = 1.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1331785122]
+transform = Transform3D(1, 0, 0, 0, 0.32226568, 0.9466494, 0, -0.9466494, 0.32226568, 0, 18.040163, 0)
+shadow_enabled = true
+
+[node name="Enemy" parent="." unique_id=675716882 node_paths=PackedStringArray("player") instance=ExtResource("7_6bp64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.356584, 0, 0)
+player = NodePath("../Player")
