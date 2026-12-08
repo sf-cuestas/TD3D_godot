@@ -348,18 +348,18 @@ L'effet « Libre » est à inventer.
 
 | | Effet | Vu en | Fait |
 |---|---|---|:---:|
-| 🥉 | Caméra qui suit avec retard | 1.1 |  |
-| 🥉 | Rotation douce du personnage | 1.1 |  |
-| 🥉 | Zombie animé à la place du cube | 1.2 |  |
-| 🥈 | Apparition de l'ennemi, qui sort du sol | 1.2 |  |
-| 🥈 | Hit flash avec `material_overlay` | 1.2 |  |
+| 🥉 | Caméra qui suit avec retard | 1.1 | ✅ |
+| 🥉 | Rotation douce du personnage | 1.1 | ✅ |
+| 🥉 | Zombie animé à la place du cube | 1.2 |✅|
+| 🥈 | Apparition de l'ennemi, qui sort du sol | 1.2 | ✅ |
+| 🥈 | Hit flash avec `material_overlay` | 1.2 | ✅ |
 | 🥈 | Knockback du joueur | 1.2 |  |
 | 🥈 | Screen shake avec `h_offset` / `v_offset` | 1.3 |  |
 | 🥈 | Hitstop | 1.3 |  |
 | 🥈 | Tache de sang au sol, tournée au hasard | 1.3 |  |
 | 🥈 | Tache qui s'efface en fondu | 1.3 |  |
 | 🥇 | Mort animée par tween | 1.3 |  |
-| 🥇 | Orbe qui apparaît et flotte | 1.3 |  |
+| 🥇 | Orbe qui apparaît et flotte | 1.3 | ✅ |
 | 🥇 | Un effet de votre invention | Libre |  |
 
 </div>
@@ -368,6 +368,6 @@ L'effet « Libre » est à inventer.
 
 # 3. 📋 Votre rendu (à compléter dans ce README)
 
-- **Nom / Prénom** : …
+- **Nom / Prénom** : Cuestas Samy
 - **Ma carte de juice** : dans la colonne **Fait** de la [carte de juice](#2--carte-de-juice), mettez ✅ si vous l'avez fait, ❌ sinon.
 - **Mes défis bonus** : lesquels.
